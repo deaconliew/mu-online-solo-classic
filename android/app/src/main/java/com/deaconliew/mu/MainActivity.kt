@@ -32,10 +32,11 @@ class MainActivity : Activity() {
 
         setContentView(webView)
 
-        webView.loadUrl(
-            "http://127.0.0.1:${server.listeningPort}/index.html?android=1"
-        )
-    }
+        webView.loadData(
+  "<html><body style='background:white;color:black'><h2>MU Offline WebView OK</h2></body></html>",
+    "text/html",
+    "UTF-8"
+)
 
     override fun onDestroy() {
         webView.destroy()
