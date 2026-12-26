@@ -1457,3 +1457,5 @@ kbd {
   background: rgba(37,99,235,.95);
   border-color: #bfdbfe;
 }
+
+html.mu-android-mode header.mu-topbar{display:none!important}

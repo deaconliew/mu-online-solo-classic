@@ -1,3 +1,4 @@
+if(new URLSearchParams(location.search).get("android")==="1")document.documentElement.classList.add("mu-android-mode");
 /**
  * ============================================================================
  * MU Online Solo Classic - Web Application Controller & Client Bridge
