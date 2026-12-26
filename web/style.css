@@ -46,8 +46,8 @@ canvas#canvas {
   position: fixed;
   left: 0;
   top: 40px;
-  width: 100%;
-  height: calc(100% - 40px);
+  width: auto;
+  height: auto;
   z-index: 2;
   outline: none;
   border: 0;
@@ -1425,3 +1425,35 @@ kbd {
   box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
 }
 
+
+/* Android skill shortcuts */
+#muSkillPad {
+  display: none;
+  position: fixed;
+  right: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 9;
+  grid-template-columns: repeat(3, 48px);
+  gap: 7px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (pointer: coarse), (max-width: 900px) {
+  #muSkillPad { display: grid; }
+}
+#muSkillPad button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px;
+  background: rgba(18,20,28,.82);
+  color: #fff;
+  font: bold 19px sans-serif;
+  touch-action: none;
+}
+#muSkillPad button.on {
+  background: rgba(37,99,235,.95);
+  border-color: #bfdbfe;
+}

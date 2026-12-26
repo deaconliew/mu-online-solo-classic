@@ -81,6 +81,16 @@ window.muInstallKeys = function () {
 };
 
 window.muInstallTouch = function () {
+  var skillPad = document.getElementById('muSkillPad');
+  if (skillPad && !skillPad._mu) {
+    skillPad._mu = 1;
+    var skills = {};
+    function skillSend(n, down) { if (typeof Module !== 'undefined' && Module._mu_key) Module._mu_key(down ? 1 : 0, 48 + n, down ? 48 + n : 0); }
+    skillPad.addEventListener('pointerdown', function(ev) { var key = ev.target.closest('[data-skill]'); if (!key) return; ev.preventDefault(); ev.stopPropagation(); var n = key.getAttribute('data-skill') | 0; if (!skills[ev.pointerId]) { skills[ev.pointerId] = n; key.classList.add('on'); skillSend(n, true); try { key.setPointerCapture(ev.pointerId); } catch(e) {} } });
+    function skillUp(ev) { var n = skills[ev.pointerId]; if (!n) return; skillSend(n, false); delete skills[ev.pointerId]; var key = skillPad.querySelector('[data-skill="' + n + '"]'); if (key) key.classList.remove('on'); }
+    skillPad.addEventListener('pointerup', skillUp); skillPad.addEventListener('pointercancel', skillUp);
+    window.addEventListener('blur', function() { Object.keys(skills).forEach(function(id) { skillSend(skills[id], false); }); skills = {}; skillPad.querySelectorAll('[data-skill]').forEach(function(k) { k.classList.remove('on'); }); });
+  }
   var stick = document.getElementById('muStick');
   var knob = document.getElementById('muStickKnob');
   var rbtn = document.getElementById('muRBtn');
