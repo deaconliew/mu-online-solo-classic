@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId = "com.deaconliew.mu"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 30
         versionCode = 1
         versionName = "1.0"
     }
