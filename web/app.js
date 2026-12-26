@@ -766,7 +766,8 @@ window.muInstallAudio = function () {
     });
   }
 
-  var canUseSw = 'serviceWorker' in navigator &&
+  var isAndroidApp = new URLSearchParams(window.location.search).get("android") === "1";
+  var canUseSw = !isAndroidApp && 'serviceWorker' in navigator &&
     (window.location.protocol === 'https:' ||
      window.location.hostname === 'localhost' ||
      window.location.hostname === '127.0.0.1');

@@ -8,6 +8,7 @@
       window.gtag = gtag;
       (function () {
         var analyticsStarted = false;
+          if (new URLSearchParams(window.location.search).get("android") === "1") return;
         function startAnalytics() {
           if (analyticsStarted || navigator.onLine === false) return;
           analyticsStarted = true;
@@ -142,6 +143,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <script>
       (function () {
+        if (new URLSearchParams(window.location.search).get("android") === "1") return;
         var isDesktop = !!(window.muDesktop || window.location.protocol === 'app:');
         if (isDesktop || navigator.onLine === false) return;
         var link = document.createElement('link');
@@ -160,6 +162,7 @@
       <iframe id="muEmbedFrame" class="mu-embed-frame" data-src="https://mu-online-solo-classic.digitalsplace.com/?embed=1" title="MU Online Solo Classic" loading="eager" referrerpolicy="no-referrer" style="display:none"></iframe>
       <script>
         (function () {
+          if (new URLSearchParams(window.location.search).get("android") === "1") return;
           var isEmbed = document.documentElement.classList.contains('mu-embed-mode');
           var frame = document.getElementById('muEmbedFrame');
           if (!frame || !frame.dataset || !frame.dataset.src || isEmbed) return;
