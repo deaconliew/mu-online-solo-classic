@@ -191,33 +191,6 @@ Replace-Once $js @"
     };
 "@
 
-Replace-Once $js @"
-              case GL_ALPHA_SCALE:
-                if (env.alphaScale != param) {
-                  env.invalidateKey();
-                  env.alphaScale = param;
-                }
-                break;
-  
-              default:
-                err('WARNING: Unhandled ``pname`` in call to ``glTexEnvf``.');
-"@ @"
-              case GL_ALPHA_SCALE:
-                if (env.alphaScale != param) {
-                  env.invalidateKey();
-                  env.alphaScale = param;
-                }
-                break;
-              case GL_TEXTURE_ENV_MODE:
-                if (env.mode != param) {
-                  env.invalidateKey();
-                  env.mode = param;
-                }
-                break;
-  
-              default:
-                err('WARNING: Unhandled ``pname`` in call to ``glTexEnvf``.');
-"@
 
 Replace-Once $js "GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 28);" "GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 4);"
 
