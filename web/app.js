@@ -1143,7 +1143,7 @@ window.onerror = function (msg, src, line, col, err) {
   var mErr = document.getElementById('muStatusMsg');
   if (mErr) {
     mErr.style.color = '#ef4444';
-    mErr.textContent = 'Loading error: ' + msg + ' (' + src + ':' + line + ')';
+    mErr.textContent = 'Loading error. See details below.'; if (logElement) logElement.style.cssText = 'display:block;position:fixed;z-index:99999;left:4px;right:4px;bottom:4px;max-height:35vh;overflow:auto;background:#111;color:#fff;padding:8px;font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;';
   }
 };
 
