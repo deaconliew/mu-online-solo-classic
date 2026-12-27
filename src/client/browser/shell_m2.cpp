@@ -37,7 +37,12 @@ static LPARAM pack_lparam(int x, int y) {
 }
 
 static EM_BOOL on_mouse(int type, const EmscriptenMouseEvent* e, void*) {
-    LPARAM lp = pack_lparam(e->targetX, e->targetY);
+    double cw=0, ch=0;
+    emscripten_get_element_css_size("#canvas", &cw, &ch);
+    if (cw <= 0 || ch <= 0) return EM_FALSE;
+    int x=(int)(e->targetX * gWindow.GetWidth() / cw + 0.5);
+    int y=(int)(e->targetY * gWindow.GetHeight() / ch + 0.5);
+    LPARAM lp = pack_lparam(x, y);
     UINT msg = WM_MOUSEMOVE;
     if (type == EMSCRIPTEN_EVENT_MOUSEDOWN && e->button == 0) msg = WM_LBUTTONDOWN;
     else if (type == EMSCRIPTEN_EVENT_MOUSEUP && e->button == 0) msg = WM_LBUTTONUP;
