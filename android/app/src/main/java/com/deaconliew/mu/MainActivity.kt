@@ -5,6 +5,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.View
+import android.view.Gravity
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
@@ -19,6 +20,7 @@ class MainActivity : Activity() {
 
     private var server: NanoHTTPD? = null
     private var webView: WebView? = null
+    private var debugView: TextView? = null
 
     private fun hideSystemUI() {
         window.decorView.systemUiVisibility = (
@@ -124,17 +126,21 @@ class MainActivity : Activity() {
             }
 
             browser.webViewClient = WebViewClient()
-            browser.webChromeClient = WebChromeClient()
+            browser.webChromeClient = object : WebChromeClient() {
+                override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                    val line = message.message()
+                    if (line.startsWith("[MU Touch Debug]")) runOnUiThread { debugView?.text = line }
+                    return true
+                }
+            }
 
             browser.loadUrl("http://127.0.0.1:$port/index.html?android=1")
 
-            setContentView(
-                browser,
-                FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    FrameLayout.LayoutParams.MATCH_PARENT
-                )
-            )
+            val root = FrameLayout(this)
+            root.addView(browser, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            debugView = TextView(this).apply { setTextColor(Color.WHITE); setBackgroundColor(0x99000000.toInt()); textSize = 11f; setPadding(8, 6, 8, 6); maxLines = 4 }
+            root.addView(debugView, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START))
+            setContentView(root)
 
         } catch (e: Throwable) {
             showError(e.stackTraceToString())

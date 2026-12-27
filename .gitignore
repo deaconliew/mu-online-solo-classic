@@ -34,3 +34,15 @@ desktop/node_modules/
 desktop/dist/
 !desktop/build/
 
+
+# Android local build cache
+android/.gradle/
+
+# Local backup files
+*.bak
+
+# Temporary source backups
+web/*.bak*
+web/*.before-*
+
+web/*.final-backup
