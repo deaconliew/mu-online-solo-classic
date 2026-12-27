@@ -191,6 +191,7 @@ Replace-Once $js @"
     };
 "@
 
+Replace-Once $js "  newRenderingFrameStarted:() => {`n        if (!GL.currentContext) {`n          return;`n        }" "  newRenderingFrameStarted:() => {`n        if (!GL.currentContext) {`n          return;`n        }`n        if (!GL.currentContext.tempVertexBufferCounters1 || !GL.currentContext.tempVertexBufferCounters2 || !GL.currentContext.tempVertexBuffers1 || !GL.currentContext.tempVertexBuffers2) {`n          GL.generateTempBuffers(false, GL.currentContext);`n        }"
 
 
 
