@@ -216,27 +216,6 @@ Replace-Once $js @"
                   }
 "@
 
-Replace-Once $js "  var _emscripten_glTexParameteri = (x0, x1, x2) => GLctx.texParameteri(x0, x1, x2);" @"
-  var _emscripten_glTexParameteri = (x0, x1, x2) => {
-      if (x1 == 0x1004) return;
-      if (x2 == 0x2900 || x2 == 0x812D) x2 = 0x812F;
-      GLctx.texParameteri(x0, x1, x2);
-    };
-"@
-
-Replace-Once $js @"
-  var _emscripten_glTexParameterfv = (target, pname, params) => {
-      var param = HEAPF32[((params)>>2)];
-      GLctx.texParameterf(target, pname, param);
-    };
-"@ @"
-  var _emscripten_glTexParameterfv = (target, pname, params) => {
-      if (pname == 0x1004) return;
-      var param = HEAPF32[((params)>>2)];
-      if (param == 0x2900 || param == 0x812D) param = 0x812F;
-      GLctx.texParameterf(target, pname, param);
-    };
-"@
 
 Replace-Once $js @'
         const chunks = [];
