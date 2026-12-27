@@ -140,7 +140,7 @@ class MainActivity : Activity() {
             browser.webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
                     val line = message.message()
-                    if (line.startsWith("[MU Touch Debug]")) runOnUiThread { debugView?.text = line }
+                    if (line.startsWith("[MU Touch Debug]")) runOnUiThread { if (!line.contains("SYN_") || debugView?.text?.contains("GAME_INPUT") != true) debugView?.text = line }
                     return true
                 }
             }
