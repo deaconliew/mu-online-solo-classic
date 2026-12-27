@@ -1143,7 +1143,7 @@ window.onerror = function (msg, src, line, col, err) {
   var mErr = document.getElementById('muStatusMsg');
   if (mErr) {
     mErr.style.color = '#ef4444';
-    mErr.textContent = 'Loading error. Please refresh the page.';
+    mErr.textContent = 'Loading error: ' + msg + ' (' + src + ':' + line + ')';
   }
 };
 
