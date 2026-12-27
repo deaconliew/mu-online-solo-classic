@@ -4746,14 +4746,8 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
   
       // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the same behaviour when writing to HEAP32 anyway)
       var rect = getBoundingClientRect(target);
-      var targetX = e.clientX - rect.left;
-      var targetY = e.clientY - rect.top;
-      if (target === Module.canvas && rect.width > 0 && rect.height > 0) {
-        targetX *= target.width / rect.width;
-        targetY *= target.height / rect.height;
-      }
-      HEAP32[idx + 10] = targetX | 0;
-      HEAP32[idx + 11] = targetY | 0;
+      HEAP32[idx + 10] = e.clientX - (rect.left | 0);
+      HEAP32[idx + 11] = e.clientY - (rect.top  | 0);
     };
   
   var maybeCStringToJsString = (cString) => {
