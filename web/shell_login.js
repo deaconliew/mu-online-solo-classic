@@ -4745,10 +4745,9 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
       HEAP32[idx + 9] = e.movementY;
   
       // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the same behaviour when writing to HEAP32 anyway)
-      var androidTouch = document.documentElement.classList.contains("mu-android-mode") && Module.canvas;
-    var rect = androidTouch ? Module.canvas.getBoundingClientRect() : getBoundingClientRect(target);
-    HEAP32[idx + 10] = androidTouch && rect.width ? (e.clientX - rect.left) * (Module.canvas.width / rect.width) : e.clientX - (rect.left | 0);
-    HEAP32[idx + 11] = androidTouch && rect.height ? (e.clientY - rect.top) * (Module.canvas.height / rect.height) : e.clientY - (rect.top | 0);
+      var rect = getBoundingClientRect(target);
+    HEAP32[idx + 10] = e.clientX - (rect.left | 0);
+    HEAP32[idx + 11] = e.clientY - (rect.top | 0);
     };
   
   var maybeCStringToJsString = (cString) => {

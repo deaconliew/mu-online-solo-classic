@@ -86,13 +86,16 @@ window.muInstallTouch = function () {
   if (gameCanvas && !gameCanvas._muTap) {
     gameCanvas._muTap = 1;
     var activeTouch = null;
-    function tapMouse(type, t, buttons) { gameCanvas.dispatchEvent(new MouseEvent(type, {bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY,screenX:t.screenX,screenY:t.screenY,button:0,buttons:buttons})); }
-    gameCanvas.addEventListener("touchstart", function(e) { if(e.changedTouches.length!==1)return; e.preventDefault(); var t=e.changedTouches[0]; activeTouch=t.identifier; tapMouse("mousemove",t,0); tapMouse("mousedown",t,1); }, {passive:false});
-    gameCanvas.addEventListener("touchmove", function(e) { if(activeTouch===null)return; var t=Array.from(e.touches).find(function(v){return v.identifier===activeTouch;}); if(t){e.preventDefault();tapMouse("mousemove",t,1);} }, {passive:false});
-    function endTap(e) { if(activeTouch===null)return; var t=Array.from(e.changedTouches).find(function(v){return v.identifier===activeTouch;}); if(t){e.preventDefault();tapMouse("mouseup",t,0);activeTouch=null;} }
-    gameCanvas.addEventListener("touchend",endTap,{passive:false}); gameCanvas.addEventListener("touchcancel",endTap,{passive:false});
+    function blocked(t) { return !!(t && t.closest && t.closest("#muStick,#muRBtn,#muSkillPad,#muKeys,#muKeyBtn,[data-vk],[data-skill]")); }
+    function send(type,t,buttons) { gameCanvas.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY,button:0,buttons:buttons})); }
+    function start(e) { if(activeTouch!==null||e.changedTouches.length!==1||blocked(e.target))return; var t=e.changedTouches[0],r=gameCanvas.getBoundingClientRect(); if(t.clientX<r.left||t.clientX>r.right||t.clientY<r.top||t.clientY>r.bottom)return; e.preventDefault();activeTouch=t.identifier;send("mousemove",t,0);send("mousedown",t,1); }
+    function move(e) { if(activeTouch===null)return; var t=Array.prototype.find.call(e.touches,v=>v.identifier===activeTouch);if(t){e.preventDefault();send("mousemove",t,1);} }
+    function end(e) { if(activeTouch===null)return;var t=Array.prototype.find.call(e.changedTouches,v=>v.identifier===activeTouch);if(t){e.preventDefault();send("mouseup",t,0);}activeTouch=null; }
+    document.addEventListener("touchstart",start,{capture:true,passive:false});
+    document.addEventListener("touchmove",move,{capture:true,passive:false});
+    document.addEventListener("touchend",end,{capture:true,passive:false});
+    document.addEventListener("touchcancel",end,{capture:true,passive:false});
   }
-
   var skillPad = document.getElementById('muSkillPad');
   if (skillPad && !skillPad._mu) {
     skillPad._mu = 1;
