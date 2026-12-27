@@ -10,7 +10,7 @@ function Replace-Once([string]$path, [string]$old, [string]$new) {
     $old = $old.Replace("`r`n", "`n").Replace("`r", "`n")
     $new = $new.Replace("`r`n", "`n").Replace("`r", "`n")
     $n = ([regex]::Matches($text, [regex]::Escape($old))).Count
-    if ($n -ne 1) { $ctx=($text -split "`n" | Select-String -Pattern "TexImage|texImage|tex_image|GL_ALPHA_TEST_REF|orig_glGetFloatv|GL_CURRENT_COLOR" -Context 2,5 | Out-String); throw "expected 1 match in $path, found $n`nACTUAL:`n$ctx`n----`n$old" }
+    if ($n -ne 1) { $ctx=($text -split "`n" | Select-String -Pattern "TexImage|texImage|tex_image|GL_ALPHA_TEST_REF|orig_glGetFloatv|GL_CURRENT_COLOR|TexCoord|Vertex2f|Vertex3f|TexParameteri|TexParameterfv" -Context 2,5 | Out-String); throw "expected 1 match in $path, found $n`nACTUAL:`n$ctx`n----`n$old" }
     $utf8 = New-Object System.Text.UTF8Encoding $false
     [IO.File]::WriteAllText($path, $text.Replace($old, $new), $utf8)
 }
@@ -106,7 +106,7 @@ Replace-Once $js @"
 "@ @"
           } else if (pname == 0xBC2) { // GL_ALPHA_TEST_REF
             HEAPF32[((params)>>2)] = GLEmulation.alphaTestRef;
-          } else if (pname == 0xB00) { // GL_CURRENT_COLOR
+          } else if (pname == 0xB00) { // GL_CURRENT_COLOR|TexCoord|Vertex2f|Vertex3f|TexParameteri|TexParameterfv
             var c = GLImmediate.clientColor;
             HEAPF32[((params)>>2)] = c[0];
             HEAPF32[(((params)+(4))>>2)] = c[1];
