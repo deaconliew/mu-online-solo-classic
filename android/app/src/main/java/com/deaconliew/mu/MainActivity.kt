@@ -125,7 +125,18 @@ class MainActivity : Activity() {
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             }
 
-            browser.webViewClient = WebViewClient()
+            browser.webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    view?.evaluateJavascript("""(function(){
+                      if(window.__muCoordProbe)return;window.__muCoordProbe=1;
+                      var c=document.getElementById("canvas");if(!c)return;
+                      function log(k,x,y,t){var r=c.getBoundingClientRect(),sx=c.width/r.width,sy=c.height/r.height;
+                        console.log("[MU Touch Debug] "+k+" xy="+x.toFixed(1)+","+y.toFixed(1)+" rect="+[r.left,r.top,r.width,r.height].map(Math.round).join(",")+" canvas="+c.width+","+c.height+" scale="+sx.toFixed(3)+","+sy.toFixed(3)+" mapped="+((x-r.left)*sx).toFixed(1)+","+((y-r.top)*sy).toFixed(1)+" dpr="+devicePixelRatio+" target="+t);}
+                      document.addEventListener("touchstart",function(e){var t=e.changedTouches[0];if(t)log("RAW_TOUCH",t.clientX,t.clientY,e.target.tagName);},true);
+                      ["mousedown","mouseup","click"].forEach(function(k){c.addEventListener(k,function(e){log("SYN_"+k,e.clientX,e.clientY,e.target.tagName);},true);});
+                    })();""",null);
+                }
+            }
             browser.webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
                     val line = message.message()
