@@ -101,7 +101,7 @@ Replace-Once $js @"
           } else if (pname == 0xBC2) { // GL_ALPHA_TEST_REF
             HEAPF32[((params)>>2)] = GLEmulation.alphaTestRef;
           } else {
-            orig_glGetFloatv(pname, params);
+            glGetFloatv(pname, params);
           }
 "@ @"
           } else if (pname == 0xBC2) { // GL_ALPHA_TEST_REF
@@ -113,7 +113,7 @@ Replace-Once $js @"
             HEAPF32[(((params)+(8))>>2)] = c[2];
             HEAPF32[(((params)+(12))>>2)] = c[3];
           } else {
-            orig_glGetFloatv(pname, params);
+            glGetFloatv(pname, params);
           }
 "@
 
