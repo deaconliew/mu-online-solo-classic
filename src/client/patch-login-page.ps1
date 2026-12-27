@@ -118,7 +118,7 @@ Replace-Once $js @"
 "@
 
 Replace-Once $js @"
-  var _emscripten_glTexCoord2i = (u, v) => {
+  var _glTexCoord2i = (u, v) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = u;
 "@ @"
@@ -133,18 +133,18 @@ Replace-Once $js @"
       GLImmediate.vertexCounter++;
       GLImmediate.muColorThisVertex = true;
     };
-  var _emscripten_glTexCoord2i = (u, v) => {
+  var _glTexCoord2i = (u, v) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       muEmitRepeatColor();
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = u;
 "@
 
 Replace-Once $js @"
-  var _emscripten_glVertex2f = (x, y) => {
+  var _glVertex2f = (x, y) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = x;
 "@ @"
-  var _emscripten_glVertex2f = (x, y) => {
+  var _glVertex2f = (x, y) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       muEmitRepeatColor();
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = x;
@@ -153,20 +153,24 @@ Replace-Once $js @"
 Replace-Once $js @"
       GLImmediate.addRendererComponent(GLImmediate.VERTEX, 4, GLctx.FLOAT);
     };
-  var _glVertex2f = _emscripten_glVertex2f;
+
+  var _glVertex3f = (x, y, z) => {
 "@ @"
       GLImmediate.addRendererComponent(GLImmediate.VERTEX, 4, GLctx.FLOAT);
       GLImmediate.muColorThisVertex = false;
     };
-  var _glVertex2f = _emscripten_glVertex2f;
+
+  var _glVertex3f = (x, y, z) => {
 "@
 
 Replace-Once $js @"
-  var _emscripten_glVertex3f = (x, y, z) => {
+
+  var _glVertex3f = (x, y, z) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = x;
 "@ @"
-  var _emscripten_glVertex3f = (x, y, z) => {
+
+  var _glVertex3f = (x, y, z) => {
       assert(GLImmediate.mode >= 0); // must be in begin/end
       muEmitRepeatColor();
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = x;
@@ -178,7 +182,6 @@ Replace-Once $js @"
       assert(GLImmediate.vertexCounter << 2 < GL.MAX_TEMP_BUFFER_SIZE);
       GLImmediate.addRendererComponent(GLImmediate.VERTEX, 4, GLctx.FLOAT);
     };
-  var _glVertex3f = _emscripten_glVertex3f;
 "@ @"
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = z;
       GLImmediate.vertexData[GLImmediate.vertexCounter++] = 1;
@@ -186,7 +189,6 @@ Replace-Once $js @"
       GLImmediate.addRendererComponent(GLImmediate.VERTEX, 4, GLctx.FLOAT);
       GLImmediate.muColorThisVertex = false;
     };
-  var _glVertex3f = _emscripten_glVertex3f;
 "@
 
 Replace-Once $js @"
