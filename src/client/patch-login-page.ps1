@@ -10,7 +10,7 @@ function Replace-Once([string]$path, [string]$old, [string]$new) {
     $old = $old.Replace("`r`n", "`n").Replace("`r", "`n")
     $new = $new.Replace("`r`n", "`n").Replace("`r", "`n")
     $n = ([regex]::Matches($text, [regex]::Escape($old))).Count
-    if ($n -ne 1) { throw "expected 1 match in $path, found $n`n----`n$old" }
+    if ($n -ne 1) { $i=$text.IndexOf("_emscripten_glTexImage2D"); $ctx=if($i -ge 0){$text.Substring($i,[Math]::Min(700,$text.Length-$i))}else{"function not found"}; throw "expected 1 match in $path, found $n`nACTUAL:`n$ctx`n----`n$old" }
     $utf8 = New-Object System.Text.UTF8Encoding $false
     [IO.File]::WriteAllText($path, $text.Replace($old, $new), $utf8)
 }
