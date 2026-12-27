@@ -193,28 +193,6 @@ Replace-Once $js @"
 
 
 
-Replace-Once $js @"
-                  var attribLoc = GLImmediate.TEXTURE0+i;
-                  var texAttr = clientAttributes[attribLoc];
-                  if (texAttr.size) {
-                    GLctx.vertexAttribPointer(attribLoc, texAttr.size, texAttr.type, false, GLImmediate.stride, texAttr.offset);
-                  } else {
-                    // These two might be dangerous, but let's try them.
-                    GLctx.vertexAttrib4f(attribLoc, 0, 0, 0, 1);
-                  }
-"@ @"
-                  var attribLoc = GLImmediate.TEXTURE0+i;
-                  if (!GLImmediate._muMaxAttrib) GLImmediate._muMaxAttrib = GLctx.getParameter(GLctx.MAX_VERTEX_ATTRIBS);
-                  if (attribLoc < GLImmediate._muMaxAttrib) {
-                  var texAttr = clientAttributes[attribLoc];
-                  if (texAttr.size) {
-                    GLctx.vertexAttribPointer(attribLoc, texAttr.size, texAttr.type, false, GLImmediate.stride, texAttr.offset);
-                  } else {
-                    // These two might be dangerous, but let's try them.
-                    GLctx.vertexAttrib4f(attribLoc, 0, 0, 0, 1);
-                  }
-                  }
-"@
 
 
 Replace-Once $js @'
