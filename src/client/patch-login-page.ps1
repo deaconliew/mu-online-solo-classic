@@ -192,7 +192,6 @@ Replace-Once $js @"
 "@
 
 
-Replace-Once $js "GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 28);" "GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 4);"
 
 Replace-Once $js @"
                   var attribLoc = GLImmediate.TEXTURE0+i;
