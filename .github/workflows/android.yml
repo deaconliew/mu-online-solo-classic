@@ -33,8 +33,18 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Download game assets
-        run: node web/fetch-assets.cjs
+      - name: Setup Emscripten
+        uses: emscripten-core/setup-emsdk@v15
+        with:
+          version: 3.1.64
+
+      - name: Verify build tools
+        run: |
+          emcc -v
+          pwsh --version
+
+      - name: Build WebAssembly
+        run: pwsh -NoProfile -File src/client/build.ps1 -RecompileAll
 
       - name: Build APK
         run: gradle -p android :app:assembleDebug

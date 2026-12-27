@@ -40,12 +40,12 @@ if (-not (Get-Command emcc -ErrorAction SilentlyContinue)) {
 
 # --- 2. Resolve Paths (Strictly Relative to Repo) ---
 $ClientDir = $PSScriptRoot
-$RepoRoot = Resolve-Path (Join-Path $ClientDir "..\..")
+$RepoRoot = Resolve-Path (Join-Path $ClientDir "../..")
 $OutDir = Join-Path $ClientDir "out"
 $ObjDir = Join-Path $OutDir "all"
 $ProofDir = Join-Path $ClientDir "proof"
-$DataDir = Join-Path $ClientDir "Client\Data"
-$ConfigFile = Join-Path $ClientDir "Client\Config.ini"
+$DataDir = Join-Path $ClientDir "Client/Data"
+$ConfigFile = Join-Path $ClientDir "Client/Config.ini"
 $WebDir = Join-Path $RepoRoot "web"
 $SourcesList = Join-Path $ClientDir "m2-sources.txt"
 
@@ -64,13 +64,13 @@ if (-not (Test-Path $ConfigFile)) {
 # --- 3. Compile Object Files if needed ---
 $Includes = @(
     "-I", (Join-Path $ClientDir "browser"),
-    "-I", (Join-Path $ClientDir "browser\compat"),
+    "-I", (Join-Path $ClientDir "browser/compat"),
     "-I", (Join-Path $ClientDir "src"),
-    "-I", (Join-Path $ClientDir "lib\libjpeg\jpeg-6b"),
+    "-I", (Join-Path $ClientDir "lib/libjpeg/jpeg-6b"),
     "-I", (Join-Path $ClientDir "lib\miniaudio")
 )
 $CxxFlags = @("-c", "-std=c++17", "-O2", "-ferror-limit=5", "-Wno-macro-redefined", "-Wno-ignored-attributes", "-Wno-deprecated-non-prototype", "-Wno-c++11-narrowing")
-$CFlags = @("-c", "-std=c11", "-O2", "-ferror-limit=5", "-Wno-deprecated-non-prototype", "-I", (Join-Path $ClientDir "lib\libjpeg\jpeg-6b"))
+$CFlags = @("-c", "-std=c11", "-O2", "-ferror-limit=5", "-Wno-deprecated-non-prototype", "-I", (Join-Path $ClientDir "lib/libjpeg/jpeg-6b"))
 
 if (Test-Path $SourcesList) {
     $sources = @(Get-Content $SourcesList | Where-Object { $_.Trim() -ne "" })
@@ -157,7 +157,7 @@ Write-Host "Link successful." -ForegroundColor Green
 $patchScript = Join-Path $ClientDir "patch-login-page.ps1"
 if (Test-Path $patchScript) {
     Write-Host "Applying WebGL patches..." -ForegroundColor Cyan
-    & powershell -NoProfile -File $patchScript -Token login111
+    & $patchScript -Token login111
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Patching failed!"
         exit 1
