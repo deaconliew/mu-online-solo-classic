@@ -49,6 +49,11 @@ static EM_BOOL on_mouse(int type, const EmscriptenMouseEvent* e, void*) {
     else if (type == EMSCRIPTEN_EVENT_MOUSEMOVE) msg = WM_MOUSEMOVE;
     else return EM_FALSE;
     Input_OnWindowMessage(msg, 0, lp);
+    if (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP) {
+        EM_ASM({
+            console.log("[MU Touch Debug] GAME_INPUT type=" + $0 + " target=" + $1 + "," + $2 + " css=" + $3 + "," + $4 + " win=" + $5 + "," + $6 + " sent=" + $7 + "," + $8 + " game=" + $9 + "," + $10);
+        }, type, e->targetX, e->targetY, cw, ch, gWindow.GetWidth(), gWindow.GetHeight(), x, y, (int)DAT_083a427c, (int)DAT_083a4278);
+    }
     return EM_TRUE;
 }
 
