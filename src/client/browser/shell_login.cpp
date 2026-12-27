@@ -64,8 +64,8 @@ extern "C" int mu_get_auto_attack(void);
 void Input_OnWindowMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 static void displayed_size(int* w, int* h) {
-    int vw = EM_ASM_INT({ return Module._viewW | 0; });
-    int vh = EM_ASM_INT({ return Module._viewH | 0; });
+    int vw = EM_ASM_INT({ return Math.round(Module.canvas.getBoundingClientRect().width); });
+    int vh = EM_ASM_INT({ return Math.round(Module.canvas.getBoundingClientRect().height); });
     if (vw < 1) vw = (int)gWindow.GetWidth();
     if (vh < 1) vh = (int)gWindow.GetHeight();
     if (vw < 1) vw = 640;
