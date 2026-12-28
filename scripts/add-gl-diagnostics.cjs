@@ -6,12 +6,13 @@ if (js.includes("[MU_GL_DIAG]")) throw new Error("GL diagnostics already exist; 
 
 const patches = [
   [
-    /var\s+maxTextureUnits\s*=\s*GLctx\.getParameter\(GLctx\.MAX_TEXTURE_IMAGE_UNITS\)\s*;/g,
+    /GLImmediate\.MAX_TEXTURES\s*=\s*Math\.min\(Module\['GL_MAX_TEXTURE_IMAGE_UNITS'\]\s*\|\|\s*GLctx\.getParameter\(GLctx\.MAX_TEXTURE_IMAGE_UNITS\),\s*28\);/g,
     `Module.printErr("[MU_GL_DIAG] getParameter BEFORE", !!GLctx, GLctx.MAX_TEXTURE_IMAGE_UNITS);
         var maxTextureUnits;
         try {
-          maxTextureUnits = GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);
+          maxTextureUnits = Module['GL_MAX_TEXTURE_IMAGE_UNITS'] || GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);
           Module.printErr("[MU_GL_DIAG] getParameter AFTER", maxTextureUnits);
+          GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 28);
         } catch (e) {
           Module.printErr("[MU_GL_DIAG] getParameter ERROR", e && e.stack || String(e));
           throw e;
