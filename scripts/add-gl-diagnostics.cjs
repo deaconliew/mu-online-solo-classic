@@ -6,6 +6,18 @@ if (js.includes("[MU_GL_DIAG]")) throw new Error("GL diagnostics already exist; 
 
 const patches = [
   [
+    "var maxTextureUnits = GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);",
+    `Module.printErr("[MU_GL_DIAG] getParameter BEFORE", !!GLctx, GLctx.MAX_TEXTURE_IMAGE_UNITS);
+        var maxTextureUnits;
+        try {
+          maxTextureUnits = GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);
+          Module.printErr("[MU_GL_DIAG] getParameter AFTER", maxTextureUnits);
+        } catch (e) {
+          Module.printErr("[MU_GL_DIAG] getParameter ERROR", e && e.stack || String(e));
+          throw e;
+        }`
+  ],
+  [
     "assert(maxTexUnits > 0);",
     `Module.printErr("[MU_GL_DIAG] TexEnvJIT.init", maxTexUnits, !!gl, typeof GLctx !== "undefined" && !!GLctx, !!GL.currentContext);
             assert(maxTexUnits > 0);`
