@@ -48,6 +48,14 @@ for (const [oldText, newText] of patches) {
   const count = oldText instanceof RegExp ? (js.match(oldText) || []).length : js.split(oldText).length - 1;
 
   if (count !== 1) {
+    if (oldText instanceof RegExp) {
+      console.error("[MU_GL_DIAG] Candidate lines:");
+      js.split("\n").forEach((line, i) => {
+        if (/maxTextureUnits|MAX_TEXTURE_IMAGE_UNITS|getParameter/.test(line)) {
+          console.error(`${i + 1}: ${line}`);
+        }
+      });
+    }
     throw new Error(`Expected exactly 1 match, found ${count}: ${oldText}`);
   }
 
