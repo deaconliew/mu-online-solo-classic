@@ -45,7 +45,7 @@ const patches = [
 ];
 
 for (const [oldText, newText] of patches) {
-  const count = js.split(oldText).length - 1;
+  const count = oldText instanceof RegExp ? (js.match(oldText) || []).length : js.split(oldText).length - 1;
 
   if (count !== 1) {
     throw new Error(`Expected exactly 1 match, found ${count}: ${oldText}`);
