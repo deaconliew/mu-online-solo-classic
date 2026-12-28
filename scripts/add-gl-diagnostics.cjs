@@ -6,7 +6,7 @@ if (js.includes("[MU_GL_DIAG]")) throw new Error("GL diagnostics already exist; 
 
 const patches = [
   [
-    "var maxTextureUnits = GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);",
+    /var\s+maxTextureUnits\s*=\s*GLctx\.getParameter\(GLctx\.MAX_TEXTURE_IMAGE_UNITS\)\s*;/g,
     `Module.printErr("[MU_GL_DIAG] getParameter BEFORE", !!GLctx, GLctx.MAX_TEXTURE_IMAGE_UNITS);
         var maxTextureUnits;
         try {
@@ -54,6 +54,6 @@ for (const [oldText, newText] of patches) {
   js = js.replace(oldText, newText);
 }
 
-if ((js.match(/\[MU_GL_DIAG\]/g) || []).length !== 5) throw new Error("Expected exactly 5 GL diagnostics before writing.");
+if ((js.match(/\[MU_GL_DIAG\]/g) || []).length !== 8) throw new Error("Expected exactly 8 GL diagnostics before writing.");
 fs.writeFileSync(file, js);
 console.log("MU_GL_DIAG_PATCH_OK: 5 diagnostics inserted");
