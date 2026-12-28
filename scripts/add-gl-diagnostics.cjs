@@ -30,7 +30,7 @@ const patches = [
   ],
   [
     "err('WARNING: using emscripten GL immediate mode emulation. This is very limited in what it supports');",
-    `Module.printErr("[MU_GL_DIAG] GLImmediate.init ENTER", ("useWebGL=" + Browser.useWebGL + " hasGLctx=" + (typeof GLctx !== "undefined" && !!GLctx) + " currentContext=" + !!GL.currentContext));
+    `Module.printErr("[MU_GL_DIAG] GLImmediate.init ENTER", ("Browser.useWebGL=" + Browser.useWebGL + " Module.useWebGL=" + Module.useWebGL + " hasGLctx=" + (typeof GLctx !== "undefined" && !!GLctx) + " currentContext=" + !!GL.currentContext));
         err('WARNING: using emscripten GL immediate mode emulation. This is very limited in what it supports');`
   ],
   [
