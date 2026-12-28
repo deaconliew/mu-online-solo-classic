@@ -7,28 +7,28 @@ if (js.includes("[MU_GL_DIAG]")) throw new Error("GL diagnostics already exist; 
 const patches = [
   [
     "assert(maxTexUnits > 0);",
-    `console.log("[MU_GL_DIAG] TexEnvJIT.init", maxTexUnits, !!gl, typeof GLctx !== "undefined" && !!GLctx, !!GL.currentContext);
+    `Module.printErr("[MU_GL_DIAG] TexEnvJIT.init", maxTexUnits, !!gl, typeof GLctx !== "undefined" && !!GLctx, !!GL.currentContext);
             assert(maxTexUnits > 0);`
   ],
   [
     "s_texUnits.push(new CTexUnit());",
     `s_texUnits.push(new CTexUnit());
-              if (i === maxTexUnits - 1) console.log("[MU_GL_DIAG] TexEnvJIT.ready", s_texUnits.length);`
+              if (i === maxTexUnits - 1) Module.printErr("[MU_GL_DIAG] TexEnvJIT.ready", s_texUnits.length);`
   ],
   [
     "err('WARNING: using emscripten GL immediate mode emulation. This is very limited in what it supports');",
-    `console.log("[MU_GL_DIAG] GLImmediate.init ENTER", { useWebGL: Browser.useWebGL, hasGLctx: typeof GLctx !== "undefined" && !!GLctx, currentContext: !!GL.currentContext });
+    `Module.printErr("[MU_GL_DIAG] GLImmediate.init ENTER", ("useWebGL=" + Browser.useWebGL + " hasGLctx=" + (typeof GLctx !== "undefined" && !!GLctx) + " currentContext=" + !!GL.currentContext));
         err('WARNING: using emscripten GL immediate mode emulation. This is very limited in what it supports');`
   ],
   [
     "GLImmediate.TexEnvJIT.init(GLctx, GLImmediate.MAX_TEXTURES);",
     `GLImmediate.TexEnvJIT.init(GLctx, GLImmediate.MAX_TEXTURES);
-          console.log("[MU_GL_DIAG] GLImmediate TexEnvJIT returned", GLImmediate.MAX_TEXTURES);`
+          Module.printErr("[MU_GL_DIAG] GLImmediate TexEnvJIT returned", GLImmediate.MAX_TEXTURES);`
   ],
   [
     "GLImmediate.clientColor = new Float32Array([1, 1, 1, 1]);",
     `GLImmediate.clientColor = new Float32Array([1, 1, 1, 1]);
-          console.log("[MU_GL_DIAG] GLImmediate.init COMPLETE", !!GLImmediate.matrixVersion, !!GLImmediate.rendererCache, !!GLImmediate.clientColor);`
+          Module.printErr("[MU_GL_DIAG] GLImmediate.init COMPLETE", !!GLImmediate.matrixVersion, !!GLImmediate.rendererCache, !!GLImmediate.clientColor);`
   ]
 ];
 
