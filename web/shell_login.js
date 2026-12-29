@@ -7681,11 +7681,13 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
             } else if (gl) {
               maxTexUnits = gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS);
             }
+            console.log("[MU_GL_DIAG] TexEnvJIT.init", maxTexUnits, !!gl, typeof GLctx !== "undefined" && !!GLctx, !!GL.currentContext);
             assert(maxTexUnits > 0);
             s_texUnits = [];
             for (var i = 0; i < maxTexUnits; i++) {
               s_texUnits.push(new CTexUnit());
             }
+              console.log("[MU_GL_DIAG] TexEnvJIT.ready", s_texUnits.length);
           },
   
           setGLSLVars: (uTexUnitPrefix, vTexCoordPrefix, vPrimColor, uTexMatrixPrefix) => {
@@ -8841,6 +8843,7 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
         };
       },
   init() {
+          console.log("[MU_GL_DIAG] GLImmediate.init ENTER", { useWebGL: Browser.useWebGL, hasGLctx: typeof GLctx !== "undefined" && !!GLctx, currentContext: !!GL.currentContext });
         err('WARNING: using emscripten GL immediate mode emulation. This is very limited in what it supports');
   
         if (!Browser.useWebGL) return; // a 2D canvas may be currently used TODO: make sure we are actually called in that case
@@ -8848,10 +8851,14 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
         // User can override the maximum number of texture units that we emulate. Using fewer texture units increases runtime performance
         // slightly, so it is advantageous to choose as small value as needed.
         // Limit to a maximum of 28 to not overflow the state bits used for renderer caching (31 bits = 3 attributes + 28 texture units).
+        console.log("[MU_GL_DIAG] BEFORE getParameter", !!GLctx, GLctx && GLctx.MAX_TEXTURE_IMAGE_UNITS);
         var maxTextureUnits = GLctx.getParameter(GLctx.MAX_TEXTURE_IMAGE_UNITS);
+        console.log("[MU_GL_DIAG] AFTER getParameter", maxTextureUnits);
         GLImmediate.MAX_TEXTURES = Math.min(maxTextureUnits, 4);
+        console.log("[MU_GL_DIAG] BEFORE TexEnvJIT.init", GLImmediate.MAX_TEXTURES, !!GLImmediate.TexEnvJIT);
   
         GLImmediate.TexEnvJIT.init(GLctx, GLImmediate.MAX_TEXTURES);
+          console.log("[MU_GL_DIAG] GLImmediate TexEnvJIT returned", GLImmediate.MAX_TEXTURES);
   
         GLImmediate.NUM_ATTRIBUTES = 3 /*pos+normal+color attributes*/ + GLImmediate.MAX_TEXTURES;
         GLImmediate.clientAttributes = [];
@@ -8885,6 +8892,7 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
         GL.generateTempBuffers(true, GL.currentContext);
   
         GLImmediate.clientColor = new Float32Array([1, 1, 1, 1]);
+          console.log("[MU_GL_DIAG] GLImmediate.init COMPLETE", !!GLImmediate.matrixVersion, !!GLImmediate.rendererCache, !!GLImmediate.clientColor);
       },
   prepareClientAttributes(count, beginEnd) {
         // If no client attributes were modified since we were last called, do
